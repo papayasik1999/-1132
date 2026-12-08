@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный инженерный калькулятор: подбор отверстия малого моста, вариант 02.">
+  <title>Инженерный помощник — вариант 02</title>
+  <style>
+    :root{--ink:#17243b;--muted:#64748b;--line:#e2e8f0;--paper:#fff;--bg:#f3f6fb;--blue:#1769aa;--blue2:#eaf3fc;--green:#157347;--greenbg:#eaf7ef;--red:#b42318;--redbg:#fff0ef;--amber:#805500;--amberbg:#fff7e6;--shadow:0 12px 34px rgba(22,47,79,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    .hero{background:linear-gradient(125deg,#102d50,#145b92 65%,#237db4);color:#fff;padding:34px 20px 70px}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:800}h1{font-size:clamp(28px,4vw,42px);line-height:1.13;margin:10px 0}.hero p{margin:0;color:#e5eff8;max-width:760px}.pill{display:inline-block;margin-top:18px;border:1px solid #ffffff55;background:#ffffff16;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.06em}
+    main{margin-top:-38px;padding-bottom:38px;position:relative}.student,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.student{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;margin-bottom:16px}.student div{padding:14px 18px}.student div+div{border-left:1px solid var(--line)}.student small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.08em}.student strong{display:block;margin-top:2px}
+    .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}.head{padding:20px 22px 14px;border-bottom:1px solid var(--line)}h2{font-size:19px;margin:0}.head p{font-size:13px;color:var(--muted);margin:5px 0 0}.body{padding:20px 22px 22px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{min-width:0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:#31415a}.unit{color:var(--blue);white-space:nowrap}input{width:100%;height:48px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;background:#fbfdff;color:var(--ink);font:inherit;font-size:16px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa20}input[aria-invalid=true]{border-color:var(--red);background:#fffafa}.hint{font-size:11.5px;color:var(--muted);margin:5px 0 0}.error{display:none;color:var(--red);font-weight:700;font-size:12px;margin:5px 0 0}.error.show{display:block}
+    .trap{margin-top:16px;padding:12px 14px;border:1px solid #f0d99e;background:var(--amberbg);color:#704b0c;border-radius:12px;font-size:12px}.trap b{display:block;margin-bottom:3px}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}button,.link{border:0;border-radius:10px;min-height:44px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-size:13px;font-weight:800;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{background:var(--blue);color:white}.secondary{background:var(--blue2);color:#123b68}.quiet{background:#f1f4f8;color:#526179}button:hover,.link:hover{filter:brightness(.97)}
+    .placeholder{min-height:280px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted)}.placeholder .symbol{font-size:34px;color:var(--blue);background:var(--blue2);width:58px;height:58px;border-radius:17px;margin:0 auto 12px;display:grid;place-items:center}.results{display:none;padding:19px 21px 22px}.results.show{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:13px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;min-width:0}.metric small{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:5px}.metric strong{font-size:clamp(20px,2.5vw,27px);line-height:1.15;overflow-wrap:anywhere}.metric span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.conclusion{margin-top:12px;padding:14px;border-radius:12px;font-size:13px;font-weight:650}.conclusion.pass{background:var(--greenbg);border:1px solid #c7ead3;color:var(--green)}.conclusion.fail{background:var(--redbg);border:1px solid #f4c9c5;color:var(--red)}.conclusion b{display:block;font-size:15px;margin-bottom:3px}.details{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.details h3{margin:0 0 8px;font-size:13px}.formula{font:12px/1.5 ui-monospace,Consolas,monospace;background:#f7f9fc;padding:8px 10px;border-radius:8px;margin:6px 0;overflow-wrap:anywhere}.notes{font-size:11.5px;color:var(--muted);margin-top:12px}.notes ul{padding-left:18px;margin:6px 0}.status{min-height:21px;font-weight:700;font-size:12px;margin-top:10px}.status.ok{color:var(--green)}.status.bad{color:var(--red)}
+    .below{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.info{padding:18px 20px}.info h3{font-size:15px;margin:0 0 8px}.info p{font-size:12.5px;color:#526179;margin:7px 0}.info a{color:var(--blue);font-weight:750}.footer{text-align:center;color:#8390a3;font-size:11px;margin-top:18px}.demo{display:inline-block;font-size:11px;font-weight:800;color:#805500;background:var(--amberbg);border:1px solid #f0d99e;border-radius:20px;padding:4px 8px;margin-bottom:12px}
+    @media(max-width:820px){.layout,.below{grid-template-columns:1fr}.placeholder{min-height:170px}}@media(max-width:560px){.wrap{width:calc(100% - 22px)}.hero{padding:27px 0 60px}.student{grid-template-columns:1fr}.student div+div{border-left:0;border-top:1px solid var(--line)}.student div{padding:10px 14px}.fields{grid-template-columns:1fr}.head{padding:17px}.body,.results{padding:16px}.buttons button{flex:1 1 100%}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    <div class="eyebrow">Учебный веб-инструмент · инженерные расчёты</div>
+    <h1>Инженерный помощник</h1>
+    <p>Подбор площади живого сечения отверстия малого моста по допустимой средней скорости потока.</p>
+    <div class="pill">ВАРИАНТ 02 · МОСТЫ И ГИДРОЛОГИЯ</div>
+  </div></header>
+  <main class="wrap">
+    <section class="student" aria-label="Данные студента">
+      <div><small>Студент</small><strong>Рамазан Аласов</strong></div>
+      <div><small>Группа</small><strong>1132</strong></div>
+      <div><small>Задание</small><strong>ПЗ № 27–30 · Вариант 02</strong></div>
+    </section>
+    <section class="layout">
+      <article class="card">
+        <div class="head"><h2>Исходные данные</h2><p>Все значения вводятся в указанных единицах. Можно использовать точку или запятую в десятичной дроби.</p></div>
+        <div class="body">
+          <div class="demo">В полях уже стоит демонстрационный пример — замени его своими данными</div>
+          <form id="calcForm" novalidate>
+            <div class="fields">
+              <div class="field"><label for="flow">Расчётный расход Q, <span class="unit">м³/с</span></label><input id="flow" type="text" inputmode="decimal" value="2,4" autocomplete="off"><p class="hint">Расход воды для расчётного паводка.</p><p class="error" id="flowError"></p></div>
+              <div class="field"><label for="velocity">Допустимая средняя скорость Vдоп, <span class="unit">м/с</span></label><input id="velocity" type="text" inputmode="decimal" value="1,2" autocomplete="off"><p class="hint">Задаётся по грунту русла и данным изысканий.</p><p class="error" id="velocityError"></p></div>
+              <div class="field"><label for="depth">Расчётная глубина воды h, <span class="unit">м</span></label><input id="depth" type="text" inputmode="decimal" value="1,5" autocomplete="off"><p class="hint">Для ориентировочной оценки ширины B ≈ A / h.</p><p class="error" id="depthError"></p></div>
+              <div class="field"><label for="area">Принятая площадь отверстия Aпр, <span class="unit">м²</span></label><input id="area" type="text" inputmode="decimal" value="2,2" autocomplete="off"><p class="hint">Укажите площадь выбранного живого сечения в м².</p><p class="error" id="areaError"></p></div>
+            </div>
+            <div class="trap"><b>Граничная ловушка: см² вместо м²</b>Площадь вводится только в м². Например, 2 500 см² = 0,25 м². Если введённое число примерно в 10 000 раз больше требуемой площади, калькулятор попросит проверить единицы.</div>
+            <div class="buttons"><button class="primary" type="submit">Рассчитать отверстие</button><button class="secondary" type="button" id="sampleBtn">Заполнить пример и рассчитать</button><button class="quiet" type="button" id="resetBtn">Очистить поля</button></div>
+          </form>
+        </div>
+      </article>
+      <article class="card" aria-live="polite">
+        <div class="head"><h2>Результаты расчёта</h2><p>Минимальная площадь и проверка принятого сечения.</p></div>
+        <div class="placeholder" id="placeholder"><div><div class="symbol">∑</div><b>Результаты появятся здесь</b><div style="font-size:12px;margin-top:5px">Нажми «Рассчитать отверстие».</div></div></div>
+        <div class="results" id="results">
+          <div class="grid">
+            <div class="metric"><small>Минимальная площадь Aтр</small><strong id="requiredArea">—</strong><span>м²</span></div>
+            <div class="metric"><small>Ориентировочная ширина Bmin</small><strong id="minWidth">—</strong><span>м</span></div>
+            <div class="metric"><small>Скорость в принятом сечении</small><strong id="actualVelocity">—</strong><span>м/с</span></div>
+            <div class="metric"><small>Запас / дефицит площади</small><strong id="areaReserve">—</strong><span id="reservePercent">—</span></div>
+          </div>
+          <div class="conclusion" id="conclusion"></div>
+          <div class="details"><h3>Ход расчёта</h3><div class="formula" id="formulaArea"></div><div class="formula" id="formulaVelocity"></div><div class="formula" id="formulaWidth"></div></div>
+          <div class="notes"><b>Инженерные примечания</b><ul><li>Допустимая скорость вводится по характеристике грунта русла и данным изысканий; автоматически она не назначается.</li><li>Ширина оценена для условно прямоугольного сечения с постоянной глубиной.</li><li>Расчёт учебный и упрощённый. Отдельно проверяются остальные требования СП, вход и выход сооружения и возможный размыв.</li></ul></div>
+          <div class="buttons"><button type="button" class="primary" id="saveBtn">Сохранить в Google Sheets</button><button type="button" class="secondary" id="copyBtn">Скопировать результат</button></div>
+          <div class="status" id="saveStatus" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+    </section>
+    <section class="below">
+      <article class="card info"><h3>Формула и нормативная база</h3><p><b>Основная зависимость:</b> Q = V × A, откуда требуемая площадь живого сечения Aтр = Q / Vдоп.</p><p><b>Проверка принятого отверстия:</b> Vфакт = Q / Aпр. Условие по средней скорости выполняется, если Vфакт не превышает Vдоп.</p><p>В задании указан СП 35.13330.2011, п. 5.27: отверстия малых мостов и труб определяются с учётом средних скоростей, допустимых для грунта русла. Точное Vдоп должно быть взято из исходных данных/изысканий для конкретного грунта.</p><p><a href="https://base.garant.ru/6180789/" target="_blank" rel="noopener noreferrer">Открыть текст СП 35.13330.2011</a></p></article>
+      <article class="card info"><h3>Облачное сохранение</h3><p>После расчёта нажми «Сохранить в Google Sheets». Данные отправляются обычной HTML-формой в новую вкладку, чтобы избежать CORS-ограничений браузера. В новой вкладке появится реальное подтверждение записи или сообщение об ошибке.</p><p><b>Важно:</b> в редактор Apps Script нужно вставить обновлённый код из файла <code>Code.gs</code> и заново развернуть веб-приложение. Этот обработчик открывает таблицу по её ID и показывает результат сохранения.</p><p><a href="https://script.google.com/macros/s/AKfycbyg4xvDMqWcI96rh6L_okGV-LEqDOYlm-3TRGUhY5N1VmNxlajLiIQnt9KTS9UwRXg8/exec?ping=1" target="_blank" rel="noopener noreferrer">Проверить Apps Script (после установки должно быть OK)</a></p><p><a href="https://docs.google.com/spreadsheets/d/1A_hyOd-DCvgkNT1wpIff0jZ9JL5cLaOvqeOfgpudFvs/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Открыть твою Google Таблицу</a></p></article>
+    </section>
+    <div class="footer">Рамазан Аласов · группа 1132 · вариант 02 · учебный расчёт</div>
+  </main>
+<script>
+'use strict';
+
+// Адрес развёрнутого веб-приложения Google Apps Script.
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyg4xvDMqWcI96rh6L_okGV-LEqDOYlm-3TRGUhY5N1VmNxlajLiIQnt9KTS9UwRXg8/exec';
+const STUDENT = 'Рамазан Аласов';
+const GROUP = '1132';
+const VARIANT = '02';
+const TOOL_NAME = 'Подбор отверстия малого моста';
+const MAX_INPUT = 1e9;
+const fields = [
+  {id:'flow', label:'Расчётный расход Q', errorId:'flowError'},
+  {id:'velocity', label:'Допустимая скорость Vдоп', errorId:'velocityError'},
+  {id:'depth', label:'Глубина воды h', errorId:'depthError'},
+  {id:'area', label:'Принятая площадь Aпр', errorId:'areaError'}
+];
+const form = document.getElementById('calcForm');
+const placeholder = document.getElementById('placeholder');
+const resultsPanel = document.getElementById('results');
+const saveStatus = document.getElementById('saveStatus');
+let lastCalculation = null;
+
+function format(value, digits=3) {
+  return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:digits}).format(value);
+}
+function setError(field,message='') {
+  const input=document.getElementById(field.id);
+  const error=document.getElementById(field.errorId);
+  input.setAttribute('aria-invalid',message?'true':'false');
+  error.textContent=message;
+  error.classList.toggle('show',Boolean(message));
+}
+function readPositive(field) {
+  const input=document.getElementById(field.id);
+  const raw=input.value.trim().replace(/\s+/g,'').replace(',','.');
+  if(!raw) return {error:'Заполни это поле.'};
+  // Разрешаем только число, а не произвольный текст.
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)) return {error:'Введи корректное число. Дробную часть можно отделить точкой или запятой.'};
+  const value=Number(raw);
+  if(!Number.isFinite(value)) return {error:'Число слишком большое или некорректное.'};
+  if(value<=0) return {error:'Значение должно быть больше нуля.'};
+  if(value>MAX_INPUT) return {error:'Слишком большое значение. Проверь разрядность и единицы измерения.'};
+  return {value};
+}
+function hideResults() {
+  placeholder.style.display='flex';
+  resultsPanel.classList.remove('show');
+  lastCalculation=null;
+  saveStatus.textContent='';
+  saveStatus.className='status';
+}
+function showResults(data) {
+  placeholder.style.display='none';
+  resultsPanel.classList.add('show');
+  document.getElementById('requiredArea').textContent=format(data.requiredArea);
+  document.getElementById('minWidth').textContent=format(data.minimumWidth);
+  document.getElementById('actualVelocity').textContent=format(data.actualVelocity);
+  document.getElementById('areaReserve').textContent=(data.areaReserve>=0?'+':'−')+format(Math.abs(data.areaReserve));
+  document.getElementById('reservePercent').textContent=(data.reservePercent>=0?'+':'−')+format(Math.abs(data.reservePercent),1)+'% к требуемой площади';
+  const conclusion=document.getElementById('conclusion');
+  conclusion.className='conclusion '+(data.passes?'pass':'fail');
+  conclusion.innerHTML=data.passes
+    ?'<b>Условие по средней скорости выполнено</b>Принятая площадь не меньше требуемой, а фактическая средняя скорость не превышает допустимую.'
+    :'<b>Требуется увеличить площадь отверстия</b>Принятая площадь недостаточна по условию допустимой средней скорости. Пересмотри сечение.';
+  document.getElementById('formulaArea').textContent=`Aтр = Q / Vдоп = ${format(data.flow)} / ${format(data.allowableVelocity)} = ${format(data.requiredArea)} м²`;
+  document.getElementById('formulaVelocity').textContent=`Vфакт = Q / Aпр = ${format(data.flow)} / ${format(data.adoptedArea)} = ${format(data.actualVelocity)} м/с`;
+  document.getElementById('formulaWidth').textContent=`Bmin ≈ Aтр / h = ${format(data.requiredArea)} / ${format(data.depth)} = ${format(data.minimumWidth)} м`;
+  lastCalculation=data;
+  saveStatus.textContent='';
+  saveStatus.className='status';
+}
+function calculate(event) {
+  if(event) event.preventDefault();
+  const values={};
+  let hasErrors=false;
+  for(const field of fields){
+    const parsed=readPositive(field);
+    setError(field,parsed.error||'');
+    if(parsed.error) hasErrors=true;
+    else values[field.id]=parsed.value;
+  }
+  if(hasErrors){hideResults();const first=fields.find(f=>document.getElementById(f.errorId).classList.contains('show'));if(first)document.getElementById(first.id).focus();return false;}
+  const requiredArea=values.flow/values.velocity;
+  if(!Number.isFinite(requiredArea)||requiredArea<=0){setError(fields[0],'Не удалось получить расчётную площадь. Проверь исходные данные.');hideResults();return false;}
+  const ratio=values.area/requiredArea;
+  // Проверка основной ловушки: пользователь ввёл число в см², но подписал его как м².
+  if(ratio>=3000&&ratio<=30000){setError(fields[3],'Похоже, площадь введена в см² вместо м². Переведи см² в м²: раздели число на 10 000.');hideResults();document.getElementById('area').focus();return false;}
+  const actualVelocity=values.flow/values.area;
+  const areaReserve=values.area-requiredArea;
+  const reservePercent=areaReserve/requiredArea*100;
+  const passes=values.area>=requiredArea && actualVelocity<=values.velocity*(1+1e-10);
+  showResults({student:STUDENT,group:GROUP,variant:VARIANT,flow:values.flow,allowableVelocity:values.velocity,depth:values.depth,adoptedArea:values.area,requiredArea,minimumWidth:requiredArea/values.depth,actualVelocity,areaReserve,reservePercent,passes,conclusion:passes?'Условие по средней скорости выполнено. Принятая площадь не меньше требуемой.':'Требуется увеличить площадь отверстия: принятая площадь меньше требуемой по условию допустимой скорости.',warnings:'Учебный упрощённый расчёт. Допустимая скорость задаётся по грунту русла и данным изысканий; ширина оценена для прямоугольного сечения. Необходимо отдельно проверить остальные требования СП 35.13330.2011 и возможный размыв.'});
+  return true;
+}
+function makePayload(data) {
+  return {variant:VARIANT,toolName:TOOL_NAME,inputs:{student:STUDENT,group:GROUP,calculationFlow_m3_s:data.flow,allowableMeanVelocity_m_s:data.allowableVelocity,waterDepth_m:data.depth,adoptedLiveSectionArea_m2:data.adoptedArea},results:{requiredLiveSectionArea_m2:data.requiredArea,estimatedMinimumWidth_m:data.minimumWidth,actualMeanVelocity_m_s:data.actualVelocity,areaReserve_m2:data.areaReserve,areaReserve_percent:data.reservePercent,conditionPassed:data.passes},conclusion:data.conclusion,warnings:data.warnings};
+}
+form.addEventListener('submit',calculate);
+document.getElementById('sampleBtn').addEventListener('click',()=>{
+  document.getElementById('flow').value='2,4';document.getElementById('velocity').value='1,2';document.getElementById('depth').value='1,5';document.getElementById('area').value='2,2';
+  fields.forEach(f=>setError(f,''));calculate();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{form.reset();fields.forEach(f=>setError(f,''));hideResults();});
+document.getElementById('saveBtn').addEventListener('click',()=>{
+  if(!lastCalculation){saveStatus.className='status bad';saveStatus.textContent='Сначала нажми «Рассчитать отверстие».';return;}
+  const button=document.getElementById('saveBtn');
+  button.disabled=true;button.textContent='Открываю отправку…';
+  saveStatus.className='status';
+  saveStatus.textContent='Открываю вкладку Google Apps Script. В ней будет показано, записались ли данные или возникла ошибка.';
+  try{
+    // Стандартная POST-форма в новой вкладке не требует CORS и позволяет показать ответ Apps Script.
+    const sendForm=document.createElement('form');
+    sendForm.method='POST';
+    sendForm.action=SCRIPT_URL;
+    sendForm.target='_blank';
+    sendForm.style.display='none';
+    const input=document.createElement('input');
+    input.type='hidden';
+    input.name='payload';
+    input.value=JSON.stringify(makePayload(lastCalculation));
+    sendForm.appendChild(input);
+    document.body.appendChild(sendForm);
+    sendForm.submit();
+    sendForm.remove();
+    saveStatus.className='status';
+    saveStatus.textContent='Запрос отправлен в новой вкладке. Посмотри ответ там: должно быть «Успешно сохранено» с номером строки. Если вкладка не открылась, разреши всплывающие окна для этой страницы.';
+  }catch(error){
+    saveStatus.className='status bad';
+    saveStatus.textContent='Браузер не смог открыть отправку. Разреши всплывающие окна и проверь интернет.';
+  }finally{
+    button.disabled=false;button.textContent='Сохранить в Google Sheets';
+  }
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  if(!lastCalculation)return;
+  const text=JSON.stringify(makePayload(lastCalculation),null,2);
+  try{await navigator.clipboard.writeText(text);saveStatus.className='status ok';saveStatus.textContent='Данные расчёта скопированы.';}
+  catch(error){saveStatus.className='status';saveStatus.textContent='Автокопирование недоступно в этом режиме. Вот данные JSON можно скопировать вручную: '+text;}
+});
+
+// При открытии страницы сразу выполняем демонстрационный расчёт, чтобы было видно, что калькулятор работает.
+calculate();
+</script>
+</body>
+</html>
